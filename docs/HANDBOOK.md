@@ -17,6 +17,8 @@ summarizes it and links to it.
 | Build a new connector | [CONNECTOR_GUIDE.md](CONNECTOR_GUIDE.md) |
 | Go deeper on internals | [ARCHITECTURE.md](ARCHITECTURE.md) |
 | Deploy to production | [DEPLOYMENT.md](DEPLOYMENT.md) |
+| Look up every setting | [CONFIGURATION.md](CONFIGURATION.md) |
+| See what each milestone delivered, test coverage, limitations | [MILESTONES.md](MILESTONES.md) |
 
 ---
 
@@ -1039,7 +1041,7 @@ docker compose --profile app down -v     # stop AND delete all data (irreversibl
 
 ## 16. Configuration
 
-All settings are environment variables (`Section__Key`). The full table is in the [README](../README.md#configuration).
+All settings are environment variables (`Section__Key`). The full table is in the [configuration reference](CONFIGURATION.md).
 The most important ones:
 
 | Setting | Purpose |
@@ -1077,7 +1079,7 @@ Integration tests run against a **real PostgreSQL** in Testcontainers and **scri
 the real SQL, tenant filters and connector code. Against the production container, run the browser suite a few spec
 files at a time: the sign-in rate limit (20/min per IP) makes one big run flaky.
 
-The README's [Testing section](../README.md#testing) lists exactly what each suite covers.
+The [Milestones page](MILESTONES.md#detailed-test-coverage) lists exactly what each suite covers.
 
 ---
 
@@ -1140,7 +1142,7 @@ Before going live, follow the checklist in [DEPLOYMENT.md](DEPLOYMENT.md#10-go-l
 
 ## 21. Known limitations
 
-The complete list is in the [README](../README.md#known-limitations-honest-list). The most important:
+The complete list is in the [milestones page](MILESTONES.md#known-limitations-honest-list). The most important:
 
 - No email delivery: invitation links are copied manually; notifications are in-app only.
 - Organizations (including demo organizations) cannot be deleted yet.
