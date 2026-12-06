@@ -1,15 +1,9 @@
-# Render Blueprint: PRUDENCE core (web app + API in one container, PostgreSQL with pgvector).
-# Deploy: Render Dashboard → New → Blueprint → pick this repository. See docs/DEPLOYMENT.md §3a.
+# Render Blueprint: PRUDENCE core on free tiers. One container (web app + API) on Render's free web service;
+# PostgreSQL on Neon's free plan (pgvector and pg_trgm available, no card, no expiry). See docs/DEPLOYMENT.md.
+# Free web services sleep after ~15 minutes without traffic; the first request then takes about a minute,
+# and background workers (syncs, event detection) only run while the service is awake.
 # Not included: the ML predictions service (estimates fall back to measured history) and Ollama (AI interpretation
 # and semantic memory search are off; investigations report measured findings, search is keyword-only).
-
-databases:
-  - name: prudence-db
-    databaseName: prudence
-    user: prudence
-    plan: basic-256mb
-    region: oregon
-    postgresMajorVersion: "17"
 
 services:
   - type: web
@@ -17,17 +11,17 @@ services:
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
-    plan: starter
+    plan: free
     region: oregon
     healthCheckPath: /health/ready
     autoDeploy: false
     envVars:
       - key: PORT
         value: "8080"
+      # Neon → your project → Connect → turn OFF "Connection pooling" → copy the postgresql://… string.
+      # (PRUDENCE uses session-level advisory locks, which a transaction pooler does not support.)
       - key: ConnectionStrings__Prudence
-        fromDatabase:
-          name: prudence-db
-          property: connectionString
+        sync: false
       # Random 256-bit values, base64, generated once by Render and kept in its secret store.
       # Back up Secrets__EncryptionKeys__k1 outside Render: without it, stored connector credentials cannot be decrypted.
       - key: Auth__SigningKey
@@ -38,7 +32,7 @@ services:
         value: k1
       - key: Auth__CookieSecure
         value: "true"
-      # The public https:// address Render assigns (used in invitation links). Render asks for it on first deploy.
+      # The public https:// address Render assigns (used in invitation links), e.g. https://prudence.onrender.com
       - key: App__PublicUrl
         sync: false
       - key: Database__MigrateOnStartup
@@ -47,8 +41,6 @@ services:
         value: "false"
       - key: Memory__EmbeddingsEnabled
         value: "false"
-      # Optional: Google Drive / Calendar. Redirect URI: https://<your-url>/api/integrations/oauth/callback
-      - key: Connectors__OAuth__google__ClientId
-        sync: false
-      - key: Connectors__OAuth__google__ClientSecret
-        sync: false
+      # Keeps the .NET heap inside the free instance's 512 MB.
+      - key: DOTNET_GCHeapHardLimitPercent
+        value: "0x46"
