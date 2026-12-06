@@ -50,8 +50,8 @@ builder.Services.PostConfigure<AuthOptions>(o => o.SigningKey = authOptions.Sign
 builder.Logging.AddJsonConsole(o => { o.IncludeScopes = true; o.TimestampFormat = "O"; });
 
 // ---------- Persistence ----------
-var connectionString = config.GetConnectionString("Prudence")
-    ?? throw new InvalidOperationException("ConnectionStrings:Prudence is not configured. See .env.example.");
+var connectionString = PostgresUrl.ToConnectionString(config.GetConnectionString("Prudence")
+    ?? throw new InvalidOperationException("ConnectionStrings:Prudence is not configured. See .env.example."));
 builder.Services.AddDbContext<PrudenceDbContext>(o => o
     .UseNpgsql(connectionString, npg => npg.EnableRetryOnFailure(3))
     .UseSnakeCaseNamingConvention());
