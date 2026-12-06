@@ -1,0 +1,7 @@
+# All BSD/MIT licensed: FastAPI (MIT), Uvicorn (BSD-3), Pydantic (MIT), scikit-learn (BSD-3), NumPy (BSD-3), joblib (BSD-3).
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+scikit-learn==1.6.1
+numpy==2.2.1
+joblib==1.4.2

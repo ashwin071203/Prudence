@@ -1,0 +1,17 @@
+**/node_modules
+**/bin
+**/obj
+**/dist
+**/TestResults
+**/test-results
+**/playwright-report
+backend/src/Prudence.Api/wwwroot
+backend/tests
+web/e2e
+.env
+.env.*
+!.env.example
+.git
+.vs
+.vscode
+*.md

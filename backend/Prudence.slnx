@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Prudence.Api/Prudence.Api.csproj" />
+    <Project Path="src/Prudence.Connectors/Prudence.Connectors.csproj" />
+    <Project Path="src/Prudence.Domain/Prudence.Domain.csproj" />
+    <Project Path="src/Prudence.Infrastructure/Prudence.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Prudence.Tests/Prudence.Tests.csproj" />
+  </Folder>
+</Solution>

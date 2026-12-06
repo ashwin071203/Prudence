@@ -1,0 +1,25 @@
+/* Milestone 9: the Shopping App demo. Demo surfaces reuse the striped "demo data" treatment so fictional data is never mistaken for real data. */
+.demo-banner {
+  display: flex; align-items: center; gap: var(--s-2); flex-wrap: wrap;
+  padding: 6px var(--s-5);
+  background: repeating-linear-gradient(135deg, var(--warn-soft) 0 8px, #f1e3c8 8px 16px);
+  border-bottom: 1px solid #e3cfa6;
+  color: var(--warn); font-size: var(--text-sm);
+}
+.demo-banner a { color: var(--warn); font-weight: 600; margin-left: auto; }
+.demo-intro { display: grid; gap: var(--s-4); justify-items: start; }
+.demo-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.demo-step {
+  display: grid; grid-template-columns: 22px 1fr auto; gap: var(--s-3); align-items: start;
+  padding: var(--s-3) 0; border-top: 1px solid var(--line);
+}
+.demo-step:first-child { border-top: 0; }
+.demo-step-icon { width: 20px; height: 20px; margin-top: 2px; color: var(--text-subtle); }
+.demo-step.is-done .demo-step-icon { color: var(--ok); }
+.demo-step.is-in_progress .demo-step-icon { color: var(--accent); }
+.demo-step-title { font-weight: 600; }
+.demo-step-body p { margin: 2px 0 0; font-size: var(--text-sm); }
+@media (max-width: 640px) {
+  .demo-step { grid-template-columns: 22px 1fr; }
+  .demo-step > .btn { grid-column: 2; justify-self: start; }
+}

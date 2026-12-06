@@ -1,0 +1,28 @@
+# Secrets
+.env
+*.local.json
+.claude/settings.local.json
+
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+backend/src/Prudence.Api/wwwroot/
+
+# Node
+node_modules/
+dist/
+web/test-results/
+web/playwright-report/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+.venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vs/
+.idea/

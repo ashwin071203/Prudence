@@ -1,0 +1,32 @@
+# Alert rules for PRUDENCE. Prometheus evaluates them; route them with Alertmanager if you run one.
+# The API raises the same conditions in-app (Administration -> Platform) and notifies administrators.
+groups:
+  - name: prudence
+    rules:
+      - alert: PrudenceApiDown
+        expr: up{job="prudence-api"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: The PRUDENCE API is not answering metric scrapes.
+      - alert: PrudenceServerErrors
+        expr: sum(rate(http_server_request_duration_seconds_count{http_response_status_code=~"5.."}[5m])) / clamp_min(sum(rate(http_server_request_duration_seconds_count[5m])), 1e-9) > 0.05
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: More than 5% of API requests returned a server error over 10 minutes.
+      - alert: PrudenceWorkerErrors
+        expr: sum by (worker) (increase(prudence_worker_runs_total{outcome="error"}[30m])) >= 3
+        labels: { severity: warning }
+        annotations:
+          summary: 'Background worker {{ $labels.worker }} failed at least 3 times in 30 minutes.'
+      - alert: PrudenceSyncFailures
+        expr: sum by (connector) (increase(prudence_sync_jobs_total{status="failed"}[1h])) >= 3
+        labels: { severity: warning }
+        annotations:
+          summary: 'Syncs for {{ $labels.connector }} failed at least 3 times in the last hour.'
+      - alert: PrudenceProviderWriteFailures
+        expr: sum(increase(prudence_actions_provider_calls_total{outcome="failed"}[1h])) > 0
+        labels: { severity: warning }
+        annotations:
+          summary: Approved writes to Jira, GitHub or Google Calendar failed in the last hour.

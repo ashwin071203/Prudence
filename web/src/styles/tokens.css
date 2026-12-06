@@ -1,0 +1,116 @@
+/* PRUDENCE design tokens — the single styling system. Every component reads from these variables. */
+:root {
+  /* Foundation: warm white & porcelain */
+  --porcelain: #faf7f2;
+  --paper: #fffdfa;
+  --bone: #f3eee6;
+  --linen: #ebe4d9;
+  --line: #e3dbcf;
+  --line-strong: #d3c9bb;
+
+  /* Ash & graphite */
+  --ash-50: #f5f3f0;
+  --ash-100: #e9e6e1;
+  --ash-200: #d6d2cb;
+  --ash-300: #b9b4ac;
+  --ash-400: #96918a;
+  --ash-500: #6f6b65;
+  --ash-600: #57544f;
+  --ash-700: #42403c;
+  --graphite: #2b2a27;
+  --ink: #1b1a18;
+
+  /* Wine & burgundy */
+  --wine-50: #fbf2f3;
+  --wine-100: #f5e1e4;
+  --wine-200: #e9bfc6;
+  --wine-300: #d08d99;
+  --wine-400: #b15466;
+  --wine-500: #8e2c3e;
+  --wine-600: #752233;
+  --wine-700: #5a1823;
+  --wine-800: #3f1018;
+  --wine-900: #26090e;
+
+  /* Semantic */
+  --bg: var(--porcelain);
+  --surface: var(--paper);
+  --surface-sunken: var(--bone);
+  --text: var(--ink);
+  --text-muted: var(--ash-600);
+  --text-subtle: var(--ash-500);
+  --accent: var(--wine-500);
+  --accent-strong: var(--wine-700);
+  --accent-soft: var(--wine-50);
+  --focus: var(--wine-400);
+
+  --ok: #2f6b4f;
+  --ok-soft: #e6f0ea;
+  --warn: #85540c;
+  --warn-soft: #f6ecd9;
+  --danger: #9b2335;
+  --danger-soft: #f8e3e6;
+  --info: #3d5a73;
+  --info-soft: #e5ecf2;
+
+  /* Provenance — measured vs estimated vs AI-interpreted must always be distinguishable */
+  --kind-measured: var(--graphite);
+  --kind-estimated: #7a5b2e;
+  --kind-interpreted: var(--wine-500);
+
+  /* Typography */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.625rem;
+  --text-2xl: 2.25rem;
+  --text-3xl: clamp(2.5rem, 4vw, 3.5rem);
+  --text-hero: clamp(3.1rem, 8vw, 8rem);
+
+  /* Spacing (4px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+  --s-32: 128px;
+
+  /* Shape — restrained */
+  --r-xs: 2px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* Elevation — warm, soft, layered */
+  --shadow-1: 0 1px 0 rgba(43, 30, 24, 0.04), 0 1px 2px rgba(43, 30, 24, 0.05);
+  --shadow-2: 0 1px 0 rgba(43, 30, 24, 0.04), 0 4px 14px -4px rgba(43, 30, 24, 0.1);
+  --shadow-3: 0 2px 0 rgba(43, 30, 24, 0.03), 0 18px 44px -18px rgba(43, 30, 24, 0.28);
+  --shadow-float: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 22px 60px -28px rgba(58, 18, 28, 0.35), 0 2px 6px rgba(43, 30, 24, 0.06);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+
+  --nav-w: 252px;
+  --nav-w-collapsed: 68px;
+  --topbar-h: 60px;
+
+  /* Subtle paper grain, rendered once as an SVG noise tile */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}

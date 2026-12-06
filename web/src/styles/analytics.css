@@ -1,0 +1,59 @@
+/* Milestone 8 — analytics and operations. Existing tokens only; direction is always spelled out next to its colour. */
+
+.analytics-filters { margin-bottom: var(--s-5); }
+.filter-field { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--text-sm); color: var(--text-muted); }
+
+.exec-summary { margin-bottom: var(--s-5); display: grid; gap: var(--s-3); }
+.exec-list { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; font-size: var(--text-sm); }
+
+.kpi-group { margin-bottom: var(--s-6); }
+.kpi-group > .panel-title { margin: 0 0 var(--s-3); }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--s-4); }
+.kpi-card { display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
+.kpi-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s-3); }
+.kpi-name { margin: 0; font-size: var(--text-md); font-weight: 600; }
+.kpi-def { margin: 2px 0 0; font-size: var(--text-xs); }
+.kpi-figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s-3); }
+.kpi-value { font-size: 1.75rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); line-height: 1.1; }
+.kpi-change { display: inline-flex; align-items: center; gap: 2px; font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--text); }
+.kpi-change.kpi-ok svg { color: var(--ok); }
+.kpi-change.kpi-danger svg { color: var(--danger); }
+.kpi-empty { margin: 0; font-size: var(--text-sm); }
+.kpi-lineage summary { cursor: pointer; font-size: var(--text-xs); color: var(--text-muted); width: max-content; }
+.kpi-lineage summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.kpi-lineage p { font-size: var(--text-sm); margin: var(--s-2) 0; }
+.kpi-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px var(--s-3); margin: 0; font-size: var(--text-xs); }
+.kpi-meta dt { color: var(--text-muted); }
+.kpi-meta dd { margin: 0; }
+.analytics-foot { font-size: var(--text-xs); }
+
+.kpi-picker { display: grid; gap: var(--s-4); max-height: 60vh; overflow: auto; }
+.kpi-picker fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.kpi-picker legend { font-weight: 600; font-size: var(--text-sm); margin-bottom: var(--s-2); }
+.kpi-picker .check-inline { align-items: flex-start; }
+.kpi-picker .check-inline input { margin-top: 2px; flex: none; }
+
+/* Drill-down affordance on charts. */
+.chart svg.is-selectable { cursor: pointer; }
+.chart .hit.is-selectable { cursor: pointer; }
+.chart .selected-mark { stroke: var(--wine-700); stroke-width: 2; stroke-dasharray: 3 3; }
+
+/* Operations (Administration → Platform). */
+.ops-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--s-3); }
+.ops-worker { border: 1px solid var(--line); border-radius: var(--r-md); padding: var(--s-3); display: grid; gap: 4px; font-size: var(--text-sm); }
+.ops-worker header { display: flex; justify-content: space-between; gap: var(--s-2); align-items: center; }
+.ops-worker .subtle { font-size: var(--text-xs); }
+.ops-alerts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.ops-alerts li { padding-left: var(--s-3); border-left: 3px solid var(--line); font-size: var(--text-sm); display: grid; gap: 2px; }
+.ops-alerts li.is-critical { border-left-color: var(--danger); }
+.ops-alerts li.is-warning { border-left-color: var(--warn); }
+.ops-alerts li.is-resolved { opacity: 0.75; }
+.ops-queues { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s-2) var(--s-4); margin: 0; font-size: var(--text-sm); }
+.ops-queues div { display: flex; justify-content: space-between; gap: var(--s-2); border-bottom: 1px solid var(--line); padding: 4px 0; }
+.ops-queues dt { color: var(--text-muted); }
+.ops-queues dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .filter-field { width: 100%; }
+  .filter-field .select { flex: 1; }
+}
